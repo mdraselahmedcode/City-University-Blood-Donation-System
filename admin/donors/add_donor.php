@@ -60,6 +60,14 @@ if ($groupResult) {
         </div>
 
         <div style="margin-bottom: 15px;">
+            <input type="text" name="student_id" placeholder="Student ID (e.g. 211-115-043)">
+        </div>
+
+        <div style="margin-bottom: 15px;">
+            <input type="text" name="department" placeholder="Department (e.g. CSE)">
+        </div>
+
+        <div style="margin-bottom: 15px;">
             <select name="gender" required>
                 <option value="" disabled selected>Select Gender</option>
                 <option value="Male">Male</option>

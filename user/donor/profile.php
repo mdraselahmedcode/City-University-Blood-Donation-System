@@ -27,7 +27,7 @@ $bloodGroups = [];
 
 // Fetch donor data
 if ($userId) {
-    $stmt = $conn->prepare("SELECT name, email, gender, phone, address, pin_code, city_id, country, blood_group_id, status, created_at FROM donors WHERE id = ?");
+    $stmt = $conn->prepare("SELECT name, email, gender, phone, address, pin_code, city_id, country, blood_group_id, status, department, student_id, created_at FROM donors WHERE id = ?");
     $stmt->bind_param("i", $userId);
     $stmt->execute();
     $result = $stmt->get_result();
@@ -147,6 +147,16 @@ while ($row = $groupResult->fetch_assoc()) {
                     <div>
                         <label>Address</label>
                         <input type="text" name="address" value="<?= htmlspecialchars($userData['address']) ?>" required>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div>
+                        <label>Department</label>
+                        <input type="text" name="department" value="<?= htmlspecialchars($userData['department'] ?? '') ?>" required>
+                    </div>
+                    <div>
+                        <label>Student ID</label>
+                        <input type="text" name="student_id" value="<?= htmlspecialchars($userData['student_id'] ?? '') ?>" required>
                     </div>
                 </div>
                 <div>

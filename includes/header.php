@@ -37,8 +37,8 @@ require_once __DIR__ . '/../config/config.php';
 
         <?php if (!empty($_SESSION['is_donor'])): ?>
           <!-- Donor-specific links -->
-          <a href="#">My Donations</a>
-          <a href="#">Incoming Requests</a>
+          <a href="<?= BASE_URL . '/user/donor/my_donations.php' ?>">My Donations</a>
+          <a href="<?= BASE_URL . '/user/donor/incoming_requests.php' ?>">Incoming Requests</a>
         <?php else: ?>
           <!-- Normal user-specific links -->
           <a href="#">Request Blood</a>

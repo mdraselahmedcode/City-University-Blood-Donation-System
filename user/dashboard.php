@@ -22,9 +22,49 @@ $userId = $_SESSION['user_id'];
 $userType = $_SESSION['user_type'] ?? 'user';
 $name = $_SESSION['user_name'] ?? 'User';
 
-// HARD-CODED values (replace with actual DB queries later)
-$requestCount = 3;     // example: user has made 3 blood requests
-$donationCount = 5;    // example: donor has made 5 donations
+// Initialize counts
+$donationCount = 0;
+$incomingRequestCount = 0;
+$requestCount = 0;
+
+if ($userType === 'donor') {
+    // 1. Count donor's logged donations
+    $stmt = $conn->prepare("SELECT COUNT(*) as total FROM donations WHERE donor_id = ?");
+    $stmt->bind_param("i", $userId);
+    $stmt->execute();
+    if ($res = $stmt->get_result()->fetch_assoc()) {
+        $donationCount = $res['total'];
+    }
+    $stmt->close();
+
+    // 2. Get donor's blood group
+    $stmt = $conn->prepare("SELECT blood_group_id FROM donors WHERE id = ?");
+    $stmt->bind_param("i", $userId);
+    $stmt->execute();
+    $donorBg = $stmt->get_result()->fetch_assoc();
+    $stmt->close();
+
+    if ($donorBg) {
+        // 3. Count open requests matching donor's blood group
+        $bgId = $donorBg['blood_group_id'];
+        $stmt = $conn->prepare("SELECT COUNT(*) as total FROM blood_requests WHERE blood_group_id = ? AND status = 'Open'");
+        $stmt->bind_param("i", $bgId);
+        $stmt->execute();
+        if ($res = $stmt->get_result()->fetch_assoc()) {
+            $incomingRequestCount = $res['total'];
+        }
+        $stmt->close();
+    }
+} else {
+    // Count user's blood requests
+    $stmt = $conn->prepare("SELECT COUNT(*) as total FROM blood_requests WHERE user_id = ?");
+    $stmt->bind_param("i", $userId);
+    $stmt->execute();
+    if ($res = $stmt->get_result()->fetch_assoc()) {
+        $requestCount = $res['total'];
+    }
+    $stmt->close();
+}
 ?>
 
 <?php include BASE_PATH . '/includes/header.php'; ?>
@@ -39,14 +79,14 @@ $donationCount = 5;    // example: donor has made 5 donations
 
     <div class="dashboard-cards">
         <?php if ($userType === 'donor'): ?>
-            <a href="#" class="card">
+            <a href="<?= BASE_URL . '/user/donor/my_donations.php' ?>" class="card">
                 <h3>My Donations</h3>
                 <p><?= $donationCount ?></p>
             </a>
 
-            <a href="#" class="card">
+            <a href="<?= BASE_URL . '/user/donor/incoming_requests.php' ?>" class="card">
                 <h3>Incoming Requests</h3>
-                <p>2</p>
+                <p><?= $incomingRequestCount ?></p>
             </a>
 
             <a href="<?= BASE_URL . '/user/donor/profile.php' ?>" class="card">
@@ -54,7 +94,7 @@ $donationCount = 5;    // example: donor has made 5 donations
                 <p>View / Update</p>
             </a>
         <?php elseif ($userType === 'user'): ?>
-            <a href="#" class="card">
+            <a href="<?= BASE_URL . '/user/receiver/my_requests.php' ?>" class="card">
                 <h3>My Blood Requests</h3>
                 <p><?= $requestCount ?></p>
             </a>
@@ -63,9 +103,9 @@ $donationCount = 5;    // example: donor has made 5 donations
                 <h3>Find Donor</h3>
                 <p>Search Nearby</p>
             </a>
-            <a href="#" class="card">
-                <h3>Become a Donor</h3>
-                <p>Register</p>
+            <a href="<?= BASE_URL . '/user/receiver/profile.php' ?>" class="card">
+                <h3>Profile</h3>
+                <p>View / Update</p>
             </a>
         <?php endif; ?>
     </div>

@@ -12,7 +12,7 @@ function error($msg) {
 }
 
 // === Required fields ===
-$fields = ['name', 'gender', 'email', 'phone', 'address', 'pin_code', 'city_id', 'country', 'password'];
+$fields = ['name', 'gender', 'email', 'phone', 'address', 'pin_code', 'city_id', 'country', 'department', 'student_id', 'password'];
 foreach ($fields as $field) {
     $$field = trim($_POST[$field] ?? '');
 }
@@ -30,6 +30,8 @@ if ($address === '') error("Address is required.");
 if (!preg_match('/^\d{4}$/', $pin_code)) error("PIN Code must be 4 digits.");
 if (!is_numeric($city_id)) error("Invalid city selected.");
 if ($country === '') error("Country is required.");
+if ($department === '') error("Department is required.");
+if ($student_id === '') error("Student ID is required.");
 if (strlen($password) < 6) error("Password must be at least 6 characters long.");
 
 $city_id = intval($city_id);
@@ -76,13 +78,13 @@ $hashedPassword = hash('sha256', $password);
 
 // === Insert into appropriate table ===
 if ($is_donor) {
-    $stmt = $conn->prepare("INSERT INTO donors (name, gender, email, phone, address, pin_code, city_id, country, blood_group_id, password)
-                            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)");
-    $stmt->bind_param("ssssssisis", $name, $gender, $email, $phone, $address, $pin_code, $city_id, $country, $blood_group_id, $hashedPassword);
+    $stmt = $conn->prepare("INSERT INTO donors (name, gender, email, phone, address, pin_code, city_id, country, department, student_id, blood_group_id, password)
+                            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)");
+    $stmt->bind_param("ssssssisssis", $name, $gender, $email, $phone, $address, $pin_code, $city_id, $country, $department, $student_id, $blood_group_id, $hashedPassword);
 } else {
-    $stmt = $conn->prepare("INSERT INTO users (name, gender, email, phone, address, pin_code, city_id, country, password)
-                            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)");
-    $stmt->bind_param("ssssssiss", $name, $gender, $email, $phone, $address, $pin_code, $city_id, $country, $hashedPassword);
+    $stmt = $conn->prepare("INSERT INTO users (name, gender, email, phone, address, pin_code, city_id, country, department, student_id, password)
+                            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)");
+    $stmt->bind_param("ssssssissss", $name, $gender, $email, $phone, $address, $pin_code, $city_id, $country, $department, $student_id, $hashedPassword);
 }
 
 // === Execute insertion ===

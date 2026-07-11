@@ -237,10 +237,17 @@ require_once __DIR__ . '/../config/config.php';
 
         <?php if (($_SESSION['user_type'] ?? 'user') === 'donor'): ?>
             <li>
-                <a href="#"
+                <a href="<?= BASE_URL ?>/user/donor/my_donations.php"
                    class="sidebar-link <?= strpos($_SERVER['REQUEST_URI'], '/user/donor/my_donations.php') !== false ? 'active' : '' ?>">
                     <i class="bi bi-droplet-half"></i>
                     <span class="link-text">My Donations</span>
+                </a>
+            </li>
+            <li>
+                <a href="<?= BASE_URL ?>/user/donor/incoming_requests.php"
+                   class="sidebar-link <?= strpos($_SERVER['REQUEST_URI'], '/user/donor/incoming_requests.php') !== false ? 'active' : '' ?>">
+                    <i class="bi bi-chat-left-heart"></i>
+                    <span class="link-text">Incoming Requests</span>
                 </a>
             </li>
         <?php else: ?>
@@ -252,10 +259,10 @@ require_once __DIR__ . '/../config/config.php';
                 </a>
             </li>
             <li>
-                <a href="#"
-                   class="sidebar-link <?= strpos($_SERVER['REQUEST_URI'], '/user/receiver/request_blood.php') !== false ? 'active' : '' ?>">
+                <a href="<?= BASE_URL ?>/user/receiver/my_requests.php"
+                   class="sidebar-link <?= strpos($_SERVER['REQUEST_URI'], '/user/receiver/my_requests.php') !== false ? 'active' : '' ?>">
                     <i class="bi bi-journal-medical"></i>
-                    <span class="link-text">Request Blood</span>
+                    <span class="link-text">My Blood Requests</span>
                 </a>
             </li>
         <?php endif; ?>

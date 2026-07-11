@@ -17,7 +17,7 @@ function error($msg) {
 }
 
 // Trim all inputs
-$fields = ['name', 'gender', 'email', 'phone', 'address', 'pin_code', 'country', 'password'];
+$fields = ['name', 'gender', 'email', 'phone', 'address', 'pin_code', 'country', 'password', 'student_id', 'department'];
 foreach ($fields as $field) {
     $$field = trim($_POST[$field] ?? '');
 }
@@ -68,8 +68,8 @@ $hashedPassword = hash('sha256', $password);
 
 // Insert donor
 $stmt = $conn->prepare("INSERT INTO donors (
-    name, gender, email, phone, address, pin_code, city_id, country, blood_group_id, password
-) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)");
+    name, gender, email, phone, address, pin_code, city_id, country, blood_group_id, password, student_id, department
+) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)");
 
 if (!$stmt) {
     echo json_encode(['success' => false, 'message' => 'Statement preparation failed.']);
@@ -77,9 +77,9 @@ if (!$stmt) {
 }
 
 $stmt->bind_param(
-    "ssssssisis",
+    "ssssssisssss",
     $name, $gender, $email, $phone, $address, $pin_code,
-    $city_id, $country, $blood_group_id, $hashedPassword
+    $city_id, $country, $blood_group_id, $hashedPassword, $student_id, $department
 );
 
 if ($stmt->execute()) {

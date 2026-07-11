@@ -406,7 +406,7 @@ require_once __DIR__ . '/../../config/config.php';
         </li>
 
         <li>
-            <a href="#"
+            <a href="<?= BASE_URL ?>/admin/requests/index.php"
                class="sidebar-link <?= strpos($_SERVER['REQUEST_URI'], '/admin/requests') !== false ? 'active' : '' ?>">
                 <i class="bi bi-inbox-fill"></i>
                 <span class="link-text">Requests</span>

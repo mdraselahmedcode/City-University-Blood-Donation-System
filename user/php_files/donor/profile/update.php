@@ -29,6 +29,8 @@ $address  = trim($_POST['address'] ?? '');
 $pin_code = trim($_POST['pin_code'] ?? '');
 $city_id  = isset($_POST['city_id']) ? intval($_POST['city_id']) : null;
 $country  = trim($_POST['country'] ?? '');
+$department = trim($_POST['department'] ?? '');
+$student_id = trim($_POST['student_id'] ?? '');
 $blood_group_id = isset($_POST['blood_group_id']) ? intval($_POST['blood_group_id']) : null;
 $status   = trim($_POST['status'] ?? 'Active');
 
@@ -40,6 +42,8 @@ if (!preg_match('/^01[3-9][0-9]{8}$/', $phone)) error("Invalid Bangladeshi phone
 if ($address === '') error("Address is required.");
 if (!preg_match('/^\d{4}$/', $pin_code)) error("PIN Code must be 4 digits.");
 if ($country === '') error("Country is required.");
+if ($department === '') error("Department is required.");
+if ($student_id === '') error("Student ID is required.");
 if (!$city_id) error("City must be selected.");
 if (!$blood_group_id) error("Blood group must be selected.");
 if (!in_array($status, ['Active', 'Inactive'])) error("Invalid status.");
@@ -77,8 +81,8 @@ if ($dupPhone->num_rows > 0) error("This phone number is already in use.");
 $dupPhone->close();
 
 // ==== Update donor profile ====
-$stmt = $conn->prepare("UPDATE donors SET name=?, email=?, gender=?, phone=?, address=?, pin_code=?, city_id=?, country=?, blood_group_id=?, status=? WHERE id=?");
-$stmt->bind_param("ssssssisisi", $name, $email, $gender, $phone, $address, $pin_code, $city_id, $country, $blood_group_id, $status, $userId);
+$stmt = $conn->prepare("UPDATE donors SET name=?, email=?, gender=?, phone=?, address=?, pin_code=?, city_id=?, country=?, blood_group_id=?, status=?, department=?, student_id=? WHERE id=?");
+$stmt->bind_param("ssssssisisssi", $name, $email, $gender, $phone, $address, $pin_code, $city_id, $country, $blood_group_id, $status, $department, $student_id, $userId);
 
 if ($stmt->execute()) {
     $_SESSION['user_name'] = $name;

@@ -82,6 +82,8 @@ $result->free();
       </select>
   
       <input type="text" name="country" placeholder="Country" required>
+      <input type="text" name="department" placeholder="Department" required>
+      <input type="text" name="student_id" placeholder="Student ID" required>
       <input type="password" name="password" placeholder="Password" required>
   
       <div class="checkbox-wrapper">

@@ -79,6 +79,14 @@ require_once BASE_PATH . '/admin/includes/sidebar_admin.php';
         </div>
 
         <div style="margin-bottom: 15px;">
+            <input type="text" name="student_id" placeholder="Student ID" value="<?= htmlspecialchars($donor['student_id'] ?? '') ?>">
+        </div>
+
+        <div style="margin-bottom: 15px;">
+            <input type="text" name="department" placeholder="Department" value="<?= htmlspecialchars($donor['department'] ?? '') ?>">
+        </div>
+
+        <div style="margin-bottom: 15px;">
             <select name="gender" required>
                 <option value="" disabled>Select Gender</option>
                 <option value="Male" <?= $donor['gender'] == 'Male' ? 'selected' : '' ?>>Male</option>

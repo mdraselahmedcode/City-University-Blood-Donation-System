@@ -37,7 +37,7 @@ $userCityStmt->close();
 
 // Build query
 $query = "
-    SELECT d.name, d.phone, d.gender, c.name AS city, b.name AS blood_group, d.status
+    SELECT d.name, d.phone, d.gender, c.name AS city, b.name AS blood_group, d.status, d.department, d.student_id
     FROM donors d
     LEFT JOIN cities c ON d.city_id = c.id
     LEFT JOIN blood_groups b ON d.blood_group_id = b.id
@@ -156,6 +156,8 @@ $stmt->close();
               <?= htmlspecialchars($donor['status']) ?>
             </span>
           </h4>
+          <p><strong>Department:</strong> <?= htmlspecialchars($donor['department']) ?></p>
+          <p><strong>Student ID:</strong> <?= htmlspecialchars($donor['student_id']) ?></p>
           <p><strong>Blood Group:</strong> <?= htmlspecialchars($donor['blood_group']) ?></p>
           <p><strong>City:</strong> <?= htmlspecialchars($donor['city']) ?></p>
           <p><strong>Phone:</strong> <?= htmlspecialchars($donor['phone']) ?></p>

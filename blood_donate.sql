@@ -50,7 +50,8 @@ CREATE TABLE `admins` (
 INSERT INTO `admins` (`id`, `first_name`, `last_name`, `username`, `email`, `gender`, `country`, `password`, `super_admin`, `created_at`, `updated_at`, `phone`, `is_protected`) VALUES
 (1, 'Salma', 'Akter', 'salma123', 'salma123@gmail.com', 'Female', 'Bangladesh', '$2y$10$ljjxcBjOeNKRJMYX2pD1h.lUr.w00j5W07X/VqFWVsKu/.MCUfmaO', 0, '2025-06-29 08:25:01', '2025-07-08 04:49:39', '01828392184', 0),
 (4, 'Md Rasel', 'Ahmed', 'rasel123', 'rasel123@gmail.com', 'Male', 'Bangladesh', '$2y$10$7zGAIKVu.ADc3CMFn3Oxl.kwO4GMonPtLHCRqaAsiCwlMDggmIrlK', 1, '2025-07-06 07:07:22', '2025-07-06 12:48:06', '01929951023', 1),
-(7, 'SM Shariful Islam', 'Hiyan', 'hiyan123', 'hiyan123@gmail.com', 'Male', 'Bangladesh', '$2y$10$Vg.co245.tK7mHoFQgMfZOnAHIiNFvq4K2Y6hJ8I6HUitrv46UGri', 1, '2025-07-07 22:10:53', '2025-07-08 04:46:07', '01993834841', 1);
+(7, 'SM Shariful Islam', 'Hiyan', 'hiyan123', 'hiyan123@gmail.com', 'Male', 'Bangladesh', '$2y$10$Vg.co245.tK7mHoFQgMfZOnAHIiNFvq4K2Y6hJ8I6HUitrv46UGri', 1, '2025-07-07 22:10:53', '2025-07-08 04:46:07', '01993834841', 1),
+(8, 'City', 'Admin', 'cityadmin', 'cityadmin@cityuniversity.edu', 'Male', 'Bangladesh', '$2y$10$7zGAIKVu.ADc3CMFn3Oxl.kwO4GMonPtLHCRqaAsiCwlMDggmIrlK', 1, '2026-07-12 00:00:00', '2026-07-12 00:00:00', '01900000000', 1);
 
 -- --------------------------------------------------------
 
@@ -127,6 +128,8 @@ CREATE TABLE `donors` (
   `country` varchar(100) NOT NULL,
   `blood_group_id` int(11) DEFAULT NULL,
   `password` varchar(255) NOT NULL,
+  `department` varchar(100) DEFAULT NULL,
+  `student_id` varchar(50) DEFAULT NULL,
   `created_at` timestamp NOT NULL DEFAULT current_timestamp(),
   `updated_at` timestamp NOT NULL DEFAULT current_timestamp() ON UPDATE current_timestamp(),
   `status` enum('Active','Inactive') DEFAULT 'Active'
@@ -166,6 +169,8 @@ CREATE TABLE `users` (
   `city_id` int(11) DEFAULT NULL,
   `country` varchar(100) NOT NULL,
   `password` varchar(255) NOT NULL,
+  `department` varchar(100) DEFAULT NULL,
+  `student_id` varchar(50) DEFAULT NULL,
   `created_at` timestamp NOT NULL DEFAULT current_timestamp(),
   `updated_at` timestamp NOT NULL DEFAULT current_timestamp() ON UPDATE current_timestamp()
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
@@ -181,6 +186,52 @@ INSERT INTO `users` (`id`, `name`, `gender`, `email`, `phone`, `address`, `pin_c
 (8, 'Biplob Borua', 'Male', 'biplob123@gmai.com', '01383983284', 'Dhaka, Bangladesh', '2343', 11, 'Bangladesh', '$2y$10$vIs5ttKEqjcCVo33BoJxXuThRVV05B30sz/.QjkqGsoU4nwEdL2iO', '2025-07-06 06:43:00', '2025-07-06 06:46:41'),
 (9, 'Bokul', 'Female', 'bokul123@gmail.com', '01723948792', 'Dhaka, Bangladesh', '5434', 7, 'Bangladesh', '15363ee1cbd863f9bf47922da3105b62badce9b5ff4cd58b0af207eb92490c72', '2025-07-07 16:20:48', '2025-07-07 16:20:48'),
 (10, 'Priya', 'Female', 'priya123@gmail.com', '01334343973', 'Dhaka, Bangladesh', '4323', 1, '0', '8d969eef6ecad3c29a3a629280e686cf0c3f5d5a86aff3ca12020c923adc6c92', '2025-07-08 04:43:55', '2025-07-08 04:48:42');
+
+--
+-- Indexes for dumped tables
+--
+
+--
+-- Indexes for table `admins`
+--
+ALTER TABLE `admins`
+  ADD PRIMARY KEY (`id`),
+  ADD UNIQUE KEY `username` (`username`),
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `donations`
+--
+
+CREATE TABLE `donations` (
+  `id` int(11) NOT NULL,
+  `donor_id` int(11) NOT NULL,
+  `donation_date` date NOT NULL,
+  `location` varchar(200) DEFAULT NULL,
+  `notes` text DEFAULT NULL,
+  `status` enum('Completed','Scheduled') NOT NULL DEFAULT 'Completed',
+  `created_at` timestamp NOT NULL DEFAULT current_timestamp()
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `blood_requests`
+--
+
+CREATE TABLE `blood_requests` (
+  `id` int(11) NOT NULL,
+  `user_id` int(11) NOT NULL,
+  `blood_group_id` int(11) NOT NULL,
+  `city_id` int(11) DEFAULT NULL,
+  `hospital` varchar(200) DEFAULT NULL,
+  `contact_name` varchar(100) DEFAULT NULL,
+  `contact_phone` varchar(20) DEFAULT NULL,
+  `urgency` enum('Normal','Urgent','Critical') NOT NULL DEFAULT 'Normal',
+  `notes` text DEFAULT NULL,
+  `status` enum('Open','Fulfilled','Cancelled') NOT NULL DEFAULT 'Open',
+  `created_at` timestamp NOT NULL DEFAULT current_timestamp()
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
 -- Indexes for dumped tables
@@ -229,6 +280,22 @@ ALTER TABLE `users`
   ADD KEY `city_id` (`city_id`);
 
 --
+-- Indexes for table `donations`
+--
+ALTER TABLE `donations`
+  ADD PRIMARY KEY (`id`),
+  ADD KEY `donor_id` (`donor_id`);
+
+--
+-- Indexes for table `blood_requests`
+--
+ALTER TABLE `blood_requests`
+  ADD PRIMARY KEY (`id`),
+  ADD KEY `user_id` (`user_id`),
+  ADD KEY `blood_group_id` (`blood_group_id`),
+  ADD KEY `city_id` (`city_id`);
+
+--
 -- AUTO_INCREMENT for dumped tables
 --
 
@@ -236,7 +303,7 @@ ALTER TABLE `users`
 -- AUTO_INCREMENT for table `admins`
 --
 ALTER TABLE `admins`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=8;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=9;
 
 --
 -- AUTO_INCREMENT for table `blood_groups`
@@ -263,6 +330,18 @@ ALTER TABLE `users`
   MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=11;
 
 --
+-- AUTO_INCREMENT for table `donations`
+--
+ALTER TABLE `donations`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
+
+--
+-- AUTO_INCREMENT for table `blood_requests`
+--
+ALTER TABLE `blood_requests`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
+
+--
 -- Constraints for dumped tables
 --
 
@@ -278,6 +357,21 @@ ALTER TABLE `donors`
 --
 ALTER TABLE `users`
   ADD CONSTRAINT `users_ibfk_1` FOREIGN KEY (`city_id`) REFERENCES `cities` (`id`) ON DELETE SET NULL ON UPDATE CASCADE;
+
+--
+-- Constraints for table `donations`
+--
+ALTER TABLE `donations`
+  ADD CONSTRAINT `donations_ibfk_1` FOREIGN KEY (`donor_id`) REFERENCES `donors` (`id`) ON DELETE CASCADE ON UPDATE CASCADE;
+
+--
+-- Constraints for table `blood_requests`
+--
+ALTER TABLE `blood_requests`
+  ADD CONSTRAINT `blood_requests_ibfk_1` FOREIGN KEY (`user_id`) REFERENCES `users` (`id`) ON DELETE CASCADE ON UPDATE CASCADE,
+  ADD CONSTRAINT `blood_requests_ibfk_2` FOREIGN KEY (`blood_group_id`) REFERENCES `blood_groups` (`id`) ON DELETE CASCADE ON UPDATE CASCADE,
+  ADD CONSTRAINT `blood_requests_ibfk_3` FOREIGN KEY (`city_id`) REFERENCES `cities` (`id`) ON DELETE SET NULL ON UPDATE CASCADE;
+
 COMMIT;
 
 /*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;

@@ -23,6 +23,8 @@ $pin_code   = trim($_POST['pin_code'] ?? '');
 $city_id    = intval($_POST['city_id'] ?? 0);
 $country    = trim($_POST['country'] ?? '');
 $blood_id   = intval($_POST['blood_group_id'] ?? 0);
+$student_id = trim($_POST['student_id'] ?? '');
+$department = trim($_POST['department'] ?? '');
 
 // === Validation ===
 
@@ -105,22 +107,22 @@ $emailCheck->close();
 
 // === UPDATE ===
 if ($password !== '') {
-    $hashedPassword = password_hash($password, PASSWORD_DEFAULT);
-    $stmt = $conn->prepare("UPDATE donors SET name = ?, gender = ?, email = ?, phone = ?, address = ?, pin_code = ?, city_id = ?, country = ?, blood_group_id = ?, password = ? WHERE id = ?");
+    $hashedPassword = hash('sha256', $password);
+    $stmt = $conn->prepare("UPDATE donors SET name = ?, gender = ?, email = ?, phone = ?, address = ?, pin_code = ?, city_id = ?, country = ?, blood_group_id = ?, password = ?, student_id = ?, department = ? WHERE id = ?");
     if (!$stmt) {
         echo json_encode(['success' => false, 'message' => 'Failed to prepare update statement: ' . $conn->error]);
         exit;
     }
-    // 11 parameters: sssss-s-isssi
-    $stmt->bind_param("ssssssissssi", $name, $gender, $email, $phone, $address, $pin_code, $city_id, $country, $blood_id, $hashedPassword, $id);
+    // 13 parameters: sssss-s-isss-s-s-i
+    $stmt->bind_param("ssssssisssssi", $name, $gender, $email, $phone, $address, $pin_code, $city_id, $country, $blood_id, $hashedPassword, $student_id, $department, $id);
 } else {
-    $stmt = $conn->prepare("UPDATE donors SET name = ?, gender = ?, email = ?, phone = ?, address = ?, pin_code = ?, city_id = ?, country = ?, blood_group_id = ? WHERE id = ?");
+    $stmt = $conn->prepare("UPDATE donors SET name = ?, gender = ?, email = ?, phone = ?, address = ?, pin_code = ?, city_id = ?, country = ?, blood_group_id = ?, student_id = ?, department = ? WHERE id = ?");
     if (!$stmt) {
         echo json_encode(['success' => false, 'message' => 'Failed to prepare update statement: ' . $conn->error]);
         exit;
     }
-    // 10 parameters: sssss-s-issi
-    $stmt->bind_param("ssssssissi", $name, $gender, $email, $phone, $address, $pin_code, $city_id, $country, $blood_id, $id);
+    // 12 parameters: sssss-s-isss-s-i
+    $stmt->bind_param("ssssssissssi", $name, $gender, $email, $phone, $address, $pin_code, $city_id, $country, $blood_id, $student_id, $department, $id);
 }
 
 if ($stmt->execute()) {
@@ -131,3 +133,4 @@ if ($stmt->execute()) {
 
 $stmt->close();
 $conn->close();
+?>

@@ -72,6 +72,8 @@ if (isset($_SESSION['admin_message'])) {
                 <tr>
                     <th>#</th>
                     <th>Name</th>
+                    <th>Student ID</th>
+                    <th>Department</th>
                     <th>Blood Group</th>
                     <th>Gender</th>
                     <th>Email</th>
@@ -85,7 +87,7 @@ if (isset($_SESSION['admin_message'])) {
             <tbody>
                 <?php if (count($donors) === 0): ?>
                     <tr>
-                        <td colspan="10" style="text-align:center;">No donors found.</td>
+                        <td colspan="12" style="text-align:center;">No donors found.</td>
                     </tr>
                 <?php else: ?>
                     <?php $i = 1;
@@ -93,6 +95,8 @@ if (isset($_SESSION['admin_message'])) {
                         <tr>
                             <td><?= $i++ ?></td>
                             <td><?= htmlspecialchars($donor['name']) ?></td>
+                            <td><?= htmlspecialchars($donor['student_id'] ?? '—') ?></td>
+                            <td><?= htmlspecialchars($donor['department'] ?? '—') ?></td>
                             <td><?= htmlspecialchars($donor['blood_group_name'] ?? 'N/A') ?></td>
                             <td><?= htmlspecialchars($donor['gender']) ?></td>
                             <td><?= htmlspecialchars($donor['email']) ?></td>

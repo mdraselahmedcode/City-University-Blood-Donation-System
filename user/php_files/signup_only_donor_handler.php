@@ -12,7 +12,7 @@ function error($msg) {
 }
 
 // === Required fields ===
-$fields = ['name', 'gender', 'email', 'phone', 'address', 'pin_code', 'city_id', 'country', 'password', 'blood_group_id'];
+$fields = ['name', 'gender', 'email', 'phone', 'address', 'pin_code', 'city_id', 'country', 'department', 'student_id', 'password', 'blood_group_id'];
 foreach ($fields as $field) {
     $$field = trim($_POST[$field] ?? '');
 }
@@ -26,6 +26,8 @@ if ($address === '') error("Address is required.");
 if (!preg_match('/^\d{4}$/', $pin_code)) error("PIN Code must be 4 digits.");
 if (!is_numeric($city_id)) error("Invalid city selected.");
 if ($country === '') error("Country is required.");
+if ($department === '') error("Department is required.");
+if ($student_id === '') error("Student ID is required.");
 if (strlen($password) < 6) error("Password must be at least 6 characters long.");
 if (!is_numeric($blood_group_id)) error("Invalid blood group selected.");
 
@@ -60,13 +62,13 @@ $dupCheck->close();
 $hashedPassword = hash('sha256', $password);
 
 // === Insert into donors table ===
-$stmt = $conn->prepare("INSERT INTO donors (name, gender, email, phone, address, pin_code, city_id, country, blood_group_id, password)
-                        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)");
+$stmt = $conn->prepare("INSERT INTO donors (name, gender, email, phone, address, pin_code, city_id, country, department, student_id, blood_group_id, password)
+                        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)");
 if (!$stmt) {
     echo json_encode(['success' => false, 'message' => 'Statement preparation failed.']);
     exit;
 }
-$stmt->bind_param("ssssssisis", $name, $gender, $email, $phone, $address, $pin_code, $city_id, $country, $blood_group_id, $hashedPassword);
+$stmt->bind_param("ssssssisssis", $name, $gender, $email, $phone, $address, $pin_code, $city_id, $country, $department, $student_id, $blood_group_id, $hashedPassword);
 
 // === Execute insertion ===
 if ($stmt->execute()) {

@@ -47,7 +47,7 @@ require_once __DIR__ . '/../../config/config.php';
                 <?php if (!empty($_SESSION['super_admin']) && $_SESSION['super_admin'] == 1): ?>
                     <a href="<?= BASE_URL . '/admin/admins/index.php' ?>">Admins</a>
                 <?php endif; ?>
-                <a href="#">Requests</a>
+                <a href="<?= BASE_URL . '/admin/requests/index.php' ?>">Requests</a>
                 <a href="#">Settings</a>
             <?php else: ?>
                 <a href="<?= BASE_URL . '/index.php' ?>">Home</a>
